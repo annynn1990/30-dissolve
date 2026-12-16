@@ -77,7 +77,7 @@ function panels(r, dirt) {
   }
   const text = (x, y, str, s, color = ink, font = 'bold') => {
     c.fillStyle = color
-    c.font = font + ' ' + s + 'px "Microsoft JhengHei", Arial, sans-serif'
+    c.font = font + ' ' + s + 'px "Arial Narrow", Arial, sans-serif'
     c.fillText(str, x, y)
   }
   const line = (x, y, u, v, col, width = 1.4) => {
@@ -112,8 +112,8 @@ function panels(r, dirt) {
     rect(0, 0, 512, 256, g)
   })
   plate(1, linen, () => {
-    text(26, 35, '示波器 S1–94', 24)
-    text(403, 35, '∿  10 MHz', 17)
+    text(26, 35, 'ОСЦИЛЛОГРАФ    С1–94', 24)
+    text(403, 35, '∿  10 МГц', 17)
     line(12, 49, 500, 49, ink)
     for (let j = 0; j < 2; j++)
       for (let i = 0; i < 5; i++) {
@@ -123,16 +123,16 @@ function panels(r, dirt) {
           x - 35,
           y + 49,
           [
-            '時間',
-            '增益',
-            '伏特／格',
-            '同步',
-            '觸發',
-            '輸入',
-            '電位',
-            '焦距',
-            '  1 MΩ',
-            '  電源',
+            'ВРЕМЯ',
+            'УСИЛ.',
+            'V / ДЕЛ',
+            'СИНХР.',
+            'ЗАПУСК',
+            '   ВХОД',
+            'УРОВЕНЬ',
+            'ФОКУС',
+            '  1 МΩ',
+            '  СЕТЬ',
           ][j * 5 + i],
           14,
         )
@@ -151,7 +151,7 @@ function panels(r, dirt) {
   })
   plate(2, ink, () => {
     rect(11, 10, 490, 232, '#f2e9d0')
-    text(24, 45, '型號 378', 20)
+    text(24, 45, 'Э 378', 20)
     text(211, 202, 'mA', 52)
     for (let i = -25; i <= 25; i++) {
       const x = 256 + 299 * Math.sin(i * 0.031),
@@ -167,7 +167,7 @@ function panels(r, dirt) {
       if (i % 5 === 0) text(x - 13, y - 8, String(25 + i), 21)
     }
     line(256, 324, 88, 117, red, 5)
-    text(36, 221, '規格 8711–78', 14)
+    text(36, 221, 'ГОСТ 8711–78', 14)
   })
   plate(3, '#444743', () => {
     for (let x = 0; x < 5; x++)
@@ -179,7 +179,7 @@ function panels(r, dirt) {
       }
   })
   plate(4, '#171e20', () => {
-    text(21, 45, '電源模組 B5–47', 25, '#dad5bf')
+    text(21, 45, 'БЛОК ПИТАНИЯ   Б5–47', 25, '#dad5bf')
     for (let j = 0; j < 6; j++) {
       const x = 23 + j * 81
       rect(x, 86, 64, 97, '#818885')
@@ -191,10 +191,10 @@ function panels(r, dirt) {
   plate(5, '#212b28', () => {
     rect(6, 6, 500, 244, '#d4cfb6')
     rect(11, 11, 490, 234, ink)
-    text(47, 66, '黃名帝國工程部', 33, linen)
+    text(47, 66, 'ИНСТИТУТ БИОФИЗИКИ', 33, linen)
     line(18, 87, 493, 87, linen, 3)
-    text(43, 156, '工程室 07', 52, linen)
-    text(42, 216, '設備編號 001482　•　1986 年', 30, linen)
+    text(43, 156, 'ЛАБ. 07', 52, linen)
+    text(42, 216, 'ИНВ. № 001482    •    1986 г.', 30, linen)
   })
   plate(6, '#eed054', () => {
     c.strokeStyle = ink
@@ -220,29 +220,29 @@ function panels(r, dirt) {
     c.fill()
   })
   plate(7, '#b9b8a8', () => {
-    text(22, 51, '緊急', 38, red)
-    text(22, 100, '斷電', 38, red)
+    text(22, 51, 'АВАРИЙНОЕ', 38, red)
+    text(22, 100, 'ОТКЛЮЧЕНИЕ', 38, red)
     rect(10, 126, 492, 120, red)
-    text(35, 208, '第七區', 60, linen)
+    text(35, 208, 'СЕКТОР   07', 60, linen)
   })
   plate(8, '#e3dfcc', () => {
-    text(36, 55, '設備巡檢紀錄', 33)
-    text(36, 90, '工程室編號 07', 24)
+    text(36, 55, 'ЖУРНАЛ НАБЛЮДЕНИЙ', 33)
+    text(36, 90, 'ЛАБОРАТОРИЯ № 07', 24)
     line(18, 112, 494, 112, ink, 4)
-    text(49, 187, '檔案編號 82–3　17 / VI', 28, '#242962', 'italic')
+    text(49, 187, 'Серия   № 82 – 3         17 / VI', 28, '#242962', 'italic')
     line(24, 206, 493, 206, ink)
   })
   plate(9, '#c44423', () => {
     rect(0, 16, 512, 226, linen)
-    text(34, 86, '黃名帝國', 68, '#385055')
-    text(39, 131, '工程用水', 28, '#385055')
+    text(34, 86, 'НАРЗАН', 68, '#385055')
+    text(39, 131, 'МИНЕРАЛЬНЫЙ', 28, '#385055')
     rect(0, 154, 512, 68, red)
-    text(84, 198, '冷卻系統', 30, linen)
+    text(84, 198, 'КИСЛОВОДСК', 30, linen)
   })
   plate(10, '#e1dac0', () => {
-    text(38, 66, '禁止啟動', 53, red)
+    text(38, 66, 'НЕ ВКЛЮЧАТЬ', 53, red)
     rect(0, 92, 512, 9, red)
-    text(50, 170, '設備停用！', 49, ink, 'italic')
+    text(50, 170, 'не работает!', 49, ink, 'italic')
     text(307, 235, '4.V.92', 33, ink, 'italic')
   })
   plate(11, teal, () => {
@@ -252,7 +252,7 @@ function panels(r, dirt) {
           y = 16 + i * 29
         rect(x, y, 20, 23, '#181a19')
         rect(x, y, 19, 19, j === 17 && i === 0 ? red : i === 7 ? '#77776f' : '#b3ad94')
-        text(x + 4, y + 13, '黃名帝國工程部0123456789'[j], 10)
+        text(x + 4, y + 13, 'ЙЦУКЕНГШЩЗХЪФЫВАПР'[j], 10)
       }
   })
   return texture(c)
