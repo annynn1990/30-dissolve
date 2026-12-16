@@ -318,7 +318,7 @@ function wash(r) {
 }
 function makeSigns() {
   const r = rng(810)
-  return ['07', '黃名帝國工程部', '門禁管制', '黃名帝國工程部', '出口', '第七區', '黃名帝國工程部'].map((label, i) => {
+  return ['07', 'three.js', 'ДІЛЯНКА  Б', 'thespite', 'ВИХІД', 'СЕКТОР  7', 'mrdoob'].map((label, i) => {
     if (i === 1 || i === 3 || i === 6) return graffiti(label)
     const map = canvasMap(1024, 512, (c, w, h) => {
       c.textAlign = 'center'
@@ -329,13 +329,13 @@ function makeSigns() {
         c.fillText('07', 480, 370)
         c.fillRect(208, 391, 551, 7)
         c.font = 'bold 45px Arial'
-        c.fillText('黃名帝國工程部', 482, 451)
+        c.fillText('Л А Б О Р А Т О Р І Я', 482, 451)
       } else {
-        c.font = 'bold 82px Microsoft JhengHei, Noto Sans TC, Arial, sans-serif'
+        c.font = 'bold 91px Arial'
         c.fillText(label, 512, 228)
         c.fillRect(164, 260, 699, 9)
         c.font = 'bold 49px Arial'
-        c.fillText(i === 4 ? '緊急出口' : i === 2 ? '非授權禁止進入' : '工程管制區', 512, 344)
+        c.fillText(i === 4 ? 'EXIT' : i === 2 ? 'ДОСТУП ОБМЕЖЕНО' : 'БІОФІЗИКА', 512, 344)
       }
       c.globalCompositeOperation = 'destination-out'
       for (let k = 0; k < 30500; k++) {
