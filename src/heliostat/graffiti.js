@@ -130,45 +130,55 @@ function spite(c, { stroke, fill, flecks }) {
 }
 
 export function graffiti(name) {
-  const designs = { 'three.js': three, mrdoob: doob, thespite: spite }
-  const r = rng(9307 + name.charCodeAt(2))
+  const r = rng(9307 + String(name).length * 97)
   const map = canvasMap(1536, 768, (c, w, h) => {
-    // The offline irradiance baker skips transparent surfaces.
-    if (typeof Path2D === 'undefined') return
     c.save()
-    c.scale(w / 1024,h / 512)
-    designs[name](c,marker(c,r))
+    c.scale(w / 1024, h / 512)
+    const palettes = [
+      { ink: '#171b1b', edge: '#d7c9a5', accent: '#c45b2a' },
+      { ink: '#202522', edge: '#e0d4b6', accent: '#b77a32' },
+      { ink: '#171c20', edge: '#d9d1bb', accent: '#9b3e2b' },
+    ]
+    const p = palettes[Math.floor(r() * palettes.length)]
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.lineJoin = 'round'
+    c.font = '900 116px "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif'
+    c.strokeStyle = p.edge
+    c.lineWidth = 18
+    c.strokeText('黃名帝國', 512, 180)
+    c.fillStyle = p.ink
+    c.fillText('黃名帝國', 512, 180)
+    c.font = '900 100px "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif'
+    c.strokeStyle = p.edge
+    c.lineWidth = 16
+    c.strokeText('工程部', 512, 310)
+    c.fillStyle = p.ink
+    c.fillText('工程部', 512, 310)
+    c.fillStyle = p.accent
+    c.fillRect(172, 386, 680, 13)
+    c.font = 'bold 31px Arial, sans-serif'
+    c.fillStyle = p.edge
+    c.fillText('WONGMING EMPIRE  •  ENGINEERING DEPARTMENT', 512, 438)
+    c.fillStyle = p.accent
+    for (let i = 0; i < 85; i++) {
+      const x = r(60, 964), y = r(45, 470)
+      c.globalAlpha = r(.18, .72)
+      c.beginPath()
+      c.arc(x, y, r(.7, 3.2), 0, 6.284)
+      c.fill()
+    }
+    c.globalAlpha = 1
+    c.globalCompositeOperation = 'destination-out'
+    for (let i = 0; i < 12500; i++) {
+      const chip = r() ** 5
+      c.globalAlpha = r(.12, .7)
+      c.fillRect(r(0, 1024), r(0, 512), .7 + chip * 5, r(.7, 3.4) + chip * 4)
+    }
     c.restore()
-    // Sample the actual paint mask for runs. Drips are vertical regardless
-    // of the pitch of the hand, and inherit the colour of the wet deposit.
-    const data=c.getImageData(0,0,w,h).data
-    for (let i=0;i<170;i++) {
-      const x=Math.floor(r(45,w-45)), y=Math.floor(r(196,536))
-      const k=4*(x+w*y)
-      if (data[k+3]<205 || data[k]>160) continue
-      const radius=r(.7,3.3)
-      const end=Math.min(h-10,y+34+r()**1.4*135)
-      c.fillStyle='rgba('+data[k]+','+data[k+1]+','+data[k+2]+',.83)'
-      c.beginPath()
-      c.moveTo(x-radius*1.5,y)
-      c.lineTo(x+radius*1.4,y)
-      c.lineTo(x+radius*.49,end)
-      c.lineTo(x-radius*.34,end)
-      c.fill()
-      c.beginPath()
-      c.arc(x,end,radius*.92,0,6.284)
-      c.fill()
-    }
-    // Paint has come away where the concrete has flaked.
-    c.globalCompositeOperation='destination-out'
-    for(let i=0;i<41800;i++){
-      const chip=r()**5
-      c.globalAlpha=r(.17,.89)
-      c.fillRect(r(0,w),r(0,h),.7+chip*5.9,r(.7,3.4)+chip*4.1)
-    }
   })
   const material = finish(0xffffff, 0.93, 0, { map, transparent: true, depthWrite: false, opacity: .92 })
-  material.name = 'paint / ' + name
+  material.name = '黃名帝國工程部 / wall lettering'
   material.userData.order = 2
   return material
 }
