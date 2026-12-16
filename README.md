@@ -1,29 +1,33 @@
-# 30-dissolve
+# 黃名帝國工程部｜溶解室
 
-A mirror of the `30-dissolve` experiment from the original Codevember 2026 project.
+這是對 Codevember 2026「30-dissolve」互動場景的繁體中文在地化版本，並將場景牆面標誌與部分設備銘牌改為「黃名帝國工程部」。
 
-**Original source:** https://github.com/akella/codevember-2026/tree/main/30-dissolve  
-**Author:** Yuri Artiukh — https://github.com/akella  
-**Required Notice:** Copyright 2026 Yuri Artiukh (https://github.com/akella/codevember-2026)
+**原始專案：** https://github.com/akella/codevember-2026/tree/main/30-dissolve  
+**原作者：** Yuri Artiukh — https://github.com/akella  
+**原始著作權聲明：** Copyright 2026 Yuri Artiukh (https://github.com/akella/codevember-2026)
 
-## Run locally
+## 線上體驗
+
+https://annynn1990.github.io/30-dissolve/
+
+## 本機執行
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build and preview:
+建置與預覽：
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The main scene uses WebGL2. Some of the additional experiment pages use WebGPU and require a compatible browser and GPU.
+主場景使用 WebGL 2。其他附加實驗頁面部分使用 WebGPU，需要相容的瀏覽器與顯示硬體。
 
-## License and asset notices
+## 授權與素材聲明
 
-The original project code is distributed under the PolyForm Noncommercial License 1.0.0. Read [LICENSE.md](./LICENSE.md) before using or redistributing this project. Commercial use requires the author's permission.
+原始專案程式碼採用 PolyForm Noncommercial License 1.0.0。使用或再散布前，請先閱讀 [LICENSE.md](./LICENSE.md)。商業用途須取得原作者許可。
 
-Third-party models, motion clips, clouds, fonts, and textures may be subject to their own licenses. The license for the original repository does not replace those separate terms. Preserve all credits and notices associated with individual assets.
+第三方模型、動作片段、雲層、字型與材質可能各自受不同授權條款約束。原始專案授權不會取代各項素材的獨立條款；請保留素材所附的署名與授權聲明。
