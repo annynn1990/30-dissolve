@@ -44,6 +44,9 @@ jobs:
             --exclude='dist' \
             --exclude='README.md' \
             --exclude='LICENSE.md' \
+            --exclude='index.html' \
+            --exclude='notes.html' \
+            --exclude='src/heliostat/' \
             "$RUNNER_TEMP/30-dissolve-source/" ./
           cp "$RUNNER_TEMP/30-dissolve-source/README.md" SOURCE_README.md
           git config user.name "github-actions[bot]"
