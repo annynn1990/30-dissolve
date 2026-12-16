@@ -129,37 +129,8 @@ function spite(c, { stroke, fill, flecks }) {
   stroke('M110 147 L76 169 M223 99 L195 176 M308 235 L345 199 M407 218 L453 185 M545 198 L563 179 M801 107 L753 220 M857 207 L884 180',cream,4)
 }
 
-function department(c, { stroke, flecks }) {
-  const ink='#182321', gold='#d69b37', ivory='#eee3c7', rust='#8f3424'
-  c.save()
-  c.transform(1,-.018,-.035,1,24,13)
-  c.lineJoin=c.lineCap='round'
-  c.strokeStyle=ink; c.lineWidth=19; c.strokeRect(35,48,932,420)
-  c.strokeStyle=gold; c.lineWidth=8; c.strokeRect(54,66,894,384)
-  c.textAlign='left'; c.textBaseline='alphabetic'
-  c.font='900 116px "Microsoft JhengHei","Noto Sans TC","Source Han Sans TC",sans-serif'
-  c.lineWidth=25; c.strokeStyle=ink; c.strokeText('黃名帝國',88,215)
-  c.fillStyle=ivory; c.fillText('黃名帝國',88,215)
-  c.font='900 172px "Microsoft JhengHei","Noto Sans TC","Source Han Sans TC",sans-serif'
-  c.lineWidth=29; c.strokeStyle=ink; c.strokeText('工程部',82,396)
-  c.fillStyle=gold; c.fillText('工程部',82,396)
-  c.fillStyle=rust; c.fillRect(86,239,586,11); c.fillRect(86,427,510,7)
-  c.save(); c.translate(802,255)
-  c.strokeStyle=gold; c.lineWidth=22; c.beginPath(); c.arc(0,0,105,0,Math.PI*2); c.stroke()
-  c.lineWidth=15; c.beginPath()
-  for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?126:104,x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}
-  c.closePath(); c.stroke()
-  c.fillStyle=ivory; c.beginPath(); c.arc(0,0,57,0,Math.PI*2); c.fill()
-  c.fillStyle=ink; c.beginPath(); c.moveTo(0,-40); c.lineTo(19,14); c.lineTo(0,4); c.lineTo(-19,14); c.closePath(); c.fill()
-  c.restore()
-  flecks(120,410,46,ink,230); flecks(902,390,56,rust,190)
-  stroke('M70 83 L250 49 M112 450 L354 438 M682 89 L926 104',ivory,7)
-  stroke('M70 275 L55 329 M650 248 L704 231 M948 350 L974 311',rust,16)
-  c.restore()
-}
-
 export function graffiti(name) {
-  const designs = { 'three.js': department, mrdoob: department, thespite: department }
+  const designs = { 'three.js': three, mrdoob: doob, thespite: spite }
   const r = rng(9307 + name.charCodeAt(2))
   const map = canvasMap(1536, 768, (c, w, h) => {
     // The offline irradiance baker skips transparent surfaces.
