@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <title>黃名帝國工程部｜溶解室</title>
+    <title>Dissolve</title>
     <meta name="theme-color" content="#0a0e0f" />
-    <meta name="description" content="黃名帝國工程部互動場景：探索人物溶解、崩解與重組的 3D 沉浸式實驗室。" />
     <link rel="icon" href="data:," />
     <style>
       * {
@@ -85,7 +84,7 @@
       #load .word {
         position: relative;
         margin: 0;
-        font: 500 clamp(3rem, 11vw, 8rem) / 1 "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+        font: 500 clamp(3rem, 11vw, 8rem) / 1 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
         letter-spacing: 0.03em;
         white-space: nowrap;
       }
@@ -386,14 +385,20 @@
   <body>
     <canvas
       tabindex="0"
-      aria-label="第 07 號實驗艙。點擊進入，使用 WASD 移動、滑鼠環視；按 R 重新播放變化。"
+      aria-label="Chamber 07. Click to enter, walk with WASD and look around with the mouse. R replays the transformation."
     ></canvas>
-    <div id="load" role="status" aria-label="載入中">
-      <h1 class="word" aria-label="載入中">
+    <div id="load" role="status" aria-label="Loading">
+      <h1 class="word" aria-label="dissolving">
         <i class="pool" aria-hidden="true"></i>
-        <span class="ring" aria-hidden="true"><span style="--i:0;--x:45%;--y:.72em;--t:4.4s;--d:-1.2s">載</span><span style="--i:1;--x:50%;--y:.72em;--t:5.6s;--d:-3.4s">入</span><span style="--i:2;--x:55%;--y:.72em;--t:4.9s;--d:-.4s">中</span></span>
-        <span class="skin" aria-hidden="true"><span style="--i:0">載</span><span style="--i:1">入</span><span style="--i:2">中</span></span>
-        <span class="ink" aria-hidden="true"><span style="--i:0;--x:45%;--y:.72em;--t:4.4s;--d:-1.2s">載</span><span style="--i:1;--x:50%;--y:.72em;--t:5.6s;--d:-3.4s">入</span><span style="--i:2;--x:55%;--y:.72em;--t:4.9s;--d:-.4s">中</span></span>
+        <span class="ring" aria-hidden="true"
+          ><span style="--i: 0; --x: 70%; --y: 0.72em; --t: 4.4s; --d: -1.2s">d</span><span class="dry" style="--i: 1">i</span><span style="--i: 2; --x: 46%; --y: 0.72em; --t: 5.6s; --d: -3.4s">s</span><span style="--i: 3; --x: 54%; --y: 0.72em; --t: 4.9s; --d: -0.4s">s</span><span style="--i: 4; --x: 50%; --y: 0.74em; --t: 6.2s; --d: -4.6s">o</span><span style="--i: 5; --x: 44%; --y: 0.72em; --t: 5.1s; --d: -2.2s">l</span><span style="--i: 6; --x: 52%; --y: 0.72em; --t: 4.6s; --d: -3.9s">v</span><span class="dry" style="--i: 7">i</span><span style="--i: 8; --x: 24%; --y: 0.72em; --t: 5.8s; --d: -1.7s">n</span><span style="--i: 9; --x: 42%; --y: 0.95em; --t: 5.3s; --d: -0.9s">g</span></span
+        >
+        <span class="skin" aria-hidden="true"
+          ><span style="--i: 0">d</span><span style="--i: 1">i</span><span style="--i: 2">s</span><span style="--i: 3">s</span><span style="--i: 4">o</span><span style="--i: 5">l</span><span style="--i: 6">v</span><span style="--i: 7">i</span><span style="--i: 8">n</span><span style="--i: 9">g</span></span
+        >
+        <span class="ink" aria-hidden="true"
+          ><span style="--i: 0; --x: 70%; --y: 0.72em; --t: 4.4s; --d: -1.2s">d</span><span class="dry" style="--i: 1">i</span><span style="--i: 2; --x: 46%; --y: 0.72em; --t: 5.6s; --d: -3.4s">s</span><span style="--i: 3; --x: 54%; --y: 0.72em; --t: 4.9s; --d: -0.4s">s</span><span style="--i: 4; --x: 50%; --y: 0.74em; --t: 6.2s; --d: -4.6s">o</span><span style="--i: 5; --x: 44%; --y: 0.72em; --t: 5.1s; --d: -2.2s">l</span><span style="--i: 6; --x: 52%; --y: 0.72em; --t: 4.6s; --d: -3.9s">v</span><span class="dry" style="--i: 7">i</span><span style="--i: 8; --x: 24%; --y: 0.72em; --t: 5.8s; --d: -1.7s">n</span><span style="--i: 9; --x: 42%; --y: 0.95em; --t: 5.3s; --d: -0.9s">g</span></span
+        >
       </h1>
       <p class="not"></p>
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -405,18 +410,18 @@
     </div>
     <div id="hud" hidden>
       <div id="hint">
-        <strong>點擊進入</strong
-        ><span>滑鼠環視 &nbsp;·&nbsp; T 自動導覽 &nbsp;·&nbsp; H 操作說明</span
+        <strong>Click to enter</strong
+        ><span>Mouse look &nbsp;·&nbsp; T tour &nbsp;·&nbsp; H all controls</span
         >
       </div>
       <div id="keys">
         <span class="desk"
-          ><b>WASD</b> 移動 &nbsp;·&nbsp; <b>R</b> 重播 &nbsp;·&nbsp; <b>Space</b> 暫停 &nbsp;·&nbsp; </span
-        ><a href="./notes.html">專案說明</a>
+          ><b>WASD</b> walk &nbsp;·&nbsp; <b>R</b> replay &nbsp;·&nbsp; <b>Space</b> pause &nbsp;·&nbsp; </span
+        ><a href="./notes.html">notes</a>
       </div>
       <div id="toast" hidden></div>
       <div id="touch" hidden><i></i></div>
-      <button aria-label="重新播放" id="restart" hidden>↻</button>
+      <button aria-label="Replay" id="restart" hidden>↻</button>
     </div>
     <script type="module" src="./src/heliostat/main.js"></script>
   </body>

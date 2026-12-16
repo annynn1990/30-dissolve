@@ -200,10 +200,10 @@ export function walk(camera, canvas, obstacles, params) {
   let prompt = false,
     tour = params.has('tour')
   const info =
-    'WASD 移動 · Shift 加速 · C 蹲下 · F 放大視角 · Space 暫停／播放 · R 重新播放 · M 音效切換 · B 穩定鏡頭 · T 自動導覽 · Q 畫質切換 · Esc 解除滑鼠鎖定'
+    'WASD move · Shift faster · C crouch · F zoom · Space pause · R replay · M sound · B steady · T tour · Q quality · Esc release'
   if (touch) {
-    hint.firstElementChild.textContent = '點擊進入'
-    hint.lastElementChild.textContent = '左側拖曳移動  ·  滑動畫面轉動視角'
+    hint.firstElementChild.textContent = 'Tap to enter'
+    hint.lastElementChild.textContent = 'Left thumb to walk  ·  Drag to look around'
   }
   if (state.started) {
     hint.hidden = true
@@ -241,14 +241,14 @@ export function walk(camera, canvas, obstacles, params) {
     start()
     state.time = 0
     state.playing = true
-    tell('07　／　重新播放', 1000)
+    tell('07   /   Replay', 1000)
   }
   restart.onclick = reset
   document.addEventListener('pointerlockchange', () => {
     manual = document.pointerLockElement === canvas
     keys.clear()
     focus = false
-    if (!manual && state.started && !touch) tell('點擊畫面以重新鎖定滑鼠')
+    if (!manual && state.started && !touch) tell('Click to recapture the mouse')
   })
   document.addEventListener('mousemove', (e) => {
     if (manual && (e.movementX || e.movementY)) rotate(e.movementX, e.movementY)
@@ -269,7 +269,7 @@ export function walk(camera, canvas, obstacles, params) {
       look = { id: e.pointerId, x: e.clientX, y: e.clientY }
       if (e.pointerType === 'mouse' && !manual) {
         try {
-          canvas.requestPointerLock?.()?.catch(() => tell('拖曳畫面以轉動視角'))
+          canvas.requestPointerLock?.()?.catch(() => tell('Drag to look around'))
         } catch {
           tell('Drag to look around')
         }
@@ -348,16 +348,16 @@ export function walk(camera, canvas, obstacles, params) {
     }
     if (k === 'KeyB') {
       steady = !steady
-      tell(steady ? '穩定鏡頭' : '跟隨身體')
+      tell(steady ? 'Steady camera' : 'Body camera')
     }
     if (k === 'KeyM') {
       start()
-      tell(audio.mute() ? '音效已關閉' : '音效已開啟')
+      tell(audio.mute() ? 'Sound off' : 'Sound on')
     }
     if (k === 'KeyQ') {
       let opts = ['auto', 'high', 'low']
       state.quality = opts[(opts.indexOf(state.quality) + 1) % 3]
-      tell('畫質：' + ({ auto: '自動', high: '高', low: '低' }[state.quality]))
+      tell('Quality   /   ' + state.quality)
       state.resize?.()
     }
     if (k === 'Space') {
@@ -365,7 +365,7 @@ export function walk(camera, canvas, obstacles, params) {
       if (!state.started) start()
       else {
         state.playing = !state.playing
-        tell(state.playing ? '播放中' : '已暫停', 720)
+        tell(state.playing ? 'Playing' : 'Paused', 720)
       }
     }
     if (k === 'KeyF') focus = true
