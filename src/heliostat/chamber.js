@@ -286,8 +286,8 @@ export function addChamber(scene) {
       c.clearRect(64, 0, 6, 207)
       c.clearRect(145, 91, 135, 6)
       c.fillRect(318, 10, 6, 198)
-      txt('觀 測 艙', 360, 87, 69, color)
-      txt('黃名帝國工程部', 364, 155, 39, color)
+      txt('К А М Е Р А', 360, 87, 69, color)
+      txt('ІЗОЛЯЦІЯ   •   КМ–14', 364, 155, 39, color)
       c.fillRect(364, 184, 629, 5)
       for (let k = 0; k < 18; k++) c.fillRect(850 + k * 8, 29, 3 + (k % 3), 57)
     },
@@ -309,8 +309,8 @@ export function addChamber(scene) {
       c.closePath()
       c.stroke()
       txt('!', 90, 139, 90, '#1b1d1d')
-      txt('注意', 207, 91, 72, '#171b1e')
-      txt('高壓設備・請勿靠近', 206, 140, 34, '#171b1e')
+      txt('УВАГА', 207, 91, 72, '#171b1e')
+      txt('ВИСОКИЙ  ТИСК', 206, 140, 39, '#171b1e')
       for (let i = 0; i < 6; i++) {
         c.fillRect(539, 41 + i * 10, 184, 4)
       }
