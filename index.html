@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Dissolve</title>
+    <meta name="theme-color" content="#0a0e0f" />
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #090d0e;
+        color: #f7f4ea;
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        font:
+          12px/1.5 'SF Mono',
+          Menlo,
+          monospace;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        inset: 0;
+        touch-action: none;
+        outline: none;
+        cursor: crosshair;
+      }
+      /* loader: only the word, lit warm as the man is at the start; black matter climbs it as the chamber is
+         prepared, wet and glossy, with an edge that never quite settles, drips into the pool beneath and rings it.
+         When the first frame is drawn the word is covered and falls into the pool, as he does, and the room shows. */
+      @property --p {
+        syntax: "<percentage>";
+        inherits: true;
+        initial-value: 58%;
+      }
+      @property --w {
+        syntax: "<percentage>";
+        inherits: false;
+        initial-value: 0%;
+      }
+      #load {
+        --p: 58%;
+        position: fixed;
+        inset: 0;
+        z-index: 9;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        background: #0b0907;
+        transition:
+          --p 0.9s cubic-bezier(0.3, 0, 0.2, 1),
+          background-color 1.3s ease 0.2s;
+      }
+      /* (the dark and the haze go first, so the word falls in front of the room as it appears) */
+      #load.done {
+        --p: 104%;
+        background-color: transparent;
+        pointer-events: none;
+      }
+      #load.done::before {
+        opacity: 0;
+        transition: opacity 1s ease 0.1s;
+      }
+      /* (low sun from the left through dusty air, and the cold light of the platform under the pool) */
+      #load::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(48% 60% at 8% 22%, rgba(255, 168, 86, 0.2) 0, transparent 70%),
+          repeating-linear-gradient(112deg, rgba(255, 190, 120, 0.022) 0, transparent 5vw 9vw, rgba(255, 190, 120, 0.022) 14vw),
+          radial-gradient(36% 12% at 50% 63%, rgba(120, 200, 255, 0.1) 0, transparent 70%);
+        animation: haze 9s ease-in-out infinite alternate;
+      }
+      @keyframes haze {
+        to { background-position: 0 0, 14vw 0, 0 0 }
+      }
+      #load .word {
+        position: relative;
+        margin: 0;
+        font: 500 clamp(3rem, 11vw, 8rem) / 1 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      #load .word > span {
+        display: block;
+        padding: 0 0.2em;
+      }
+      #load .word > span + span {
+        position: absolute;
+        inset: 0 0 auto;
+      }
+      #load .word span span {
+        display: inline-block;
+        position: relative;
+        padding-bottom: 1.2em;
+        margin-bottom: -1.2em;
+      }
+      /* the man: warm and lit, as he stands at the start */
+      #load .skin {
+        color: #ecdfcb;
+        text-shadow: -0.06em 0 0.4em rgba(255, 160, 80, 0.32);
+      }
+      /* the matter: the same word, black and wet, shown below a line that rises as the chamber is prepared and
+         wavers letter by letter; drops and letters run together where they touch (blurred, then cut off) */
+      #load .ink {
+        filter: url(#goo);
+      }
+      #load .ink span {
+        color: transparent;
+        background: linear-gradient(104deg, #050505 0 40%, #7b746c 46.5%, #0c0b0a 50% 100%) 100% 0 / 420% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        --edge: calc(var(--p) + var(--w));
+        -webkit-mask-image: linear-gradient(to top, #000 calc(var(--edge) - 2%), transparent calc(var(--edge) + 2%));
+        mask-image: linear-gradient(to top, #000 calc(var(--edge) - 2%), transparent calc(var(--edge) + 2%));
+        animation:
+          sheen 5.2s linear infinite,
+          waver 3.1s ease-in-out infinite alternate;
+        animation-delay: calc(var(--i) * -0.37s), calc(var(--i) * -0.83s);
+      }
+      @keyframes sheen {
+        to { background-position: 0 0 }
+      }
+      @keyframes waver {
+        from { --w: -5% }
+        to { --w: 5% }
+      }
+      #load .ink span::after,
+      #load .ring span::after {
+        content: "";
+        position: absolute;
+        left: var(--x, 50%);
+        animation: drip var(--t, 4.4s) linear infinite;
+        animation-delay: var(--d, 0s);
+      }
+      #load .ink span::after {
+        top: var(--y, 0.72em);
+        width: 0.085em;
+        height: 0.085em;
+        margin-left: -0.0425em;
+        border-radius: 50%;
+        background: #070707;
+      }
+      #load .ink span.dry::after,
+      #load .ring span.dry::after {
+        content: none;
+      }
+      @keyframes drip {
+        0%, 34% { transform: translateY(0) scale(1); animation-timing-function: ease-in-out }
+        56% { transform: translateY(0.1em) scale(1.2, 1.8); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45) }
+        84% { transform: translateY(0.56em) scale(0.8, 1.5) }
+        85%, 100% { transform: translateY(0.56em) scale(0) }
+      }
+      /* the pool: a dark mirror under the word, lit from beneath at its rim, with a ring where each drop lands */
+      #load .pool {
+        position: absolute;
+        left: -0.1em;
+        right: -0.1em;
+        top: 1.18em;
+        height: 0.4em;
+        border-radius: 50%;
+        background: radial-gradient(50% 50% at 50% 50%, #030303 0 62%, #0d0f10 84%, transparent 100%);
+        box-shadow:
+          0 0 0 0.012em rgba(150, 215, 255, 0.55),
+          0 0 0.16em 0.02em rgba(120, 200, 255, 0.28);
+      }
+      #load .ring span {
+        color: transparent;
+      }
+      #load .ring span::after {
+        top: 1.28em;
+        width: 0.5em;
+        height: 0.12em;
+        margin: 0 0 0 -0.25em;
+        border-radius: 50%;
+        border: 0.012em solid rgba(236, 223, 203, 0.55);
+        animation-name: ring;
+      }
+      @keyframes ring {
+        0%, 84% { transform: scale(0); opacity: 0 }
+        85% { transform: scale(0.08); opacity: 1 }
+        100% { transform: scale(1); opacity: 0 }
+      }
+      /* covered, it falls: top to bottom, into the pool */
+      /* (by then the matter covers it: the lit word goes, so none of it is left behind as the black fades) */
+      #load.done .skin {
+        opacity: 0;
+        transition: opacity 0.15s linear 0.42s;
+      }
+      #load.done .ink span {
+        animation: fall 1s cubic-bezier(0.55, 0, 0.75, 0.4) forwards;
+        animation-delay: calc(0.45s + var(--i) * 0.04s);
+      }
+      @keyframes fall {
+        to { transform: translateY(0.62em) scale(1.08, 0.12); opacity: 0 }
+      }
+      #load.done .ring {
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      #load.done .pool {
+        opacity: 0;
+        transition: opacity 1s ease 0.9s;
+      }
+      /* (said only if the page cannot start, or while a film is made) */
+      #load .not {
+        position: relative;
+        margin: 2.2rem 0 0;
+        min-height: 1.4em;
+        max-width: 88vw;
+        max-height: 50vh;
+        overflow: auto;
+        font: 500 0.74rem/1.5 ui-monospace, Menlo, monospace;
+        letter-spacing: 0.08em;
+        white-space: pre-wrap;
+        text-align: center;
+        color: #ffb160;
+      }
+      #load.stuck .ink span::after,
+      #load.stuck .ring {
+        display: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #load::before,
+        #load .ink span,
+        #load .ink span::after,
+        #load .ring span::after {
+          animation: none;
+        }
+        #load.done .ink span {
+          animation: none;
+          opacity: 0;
+          transition: opacity 0.6s;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        text-shadow:
+          0 1px 5px #000,
+          0 1px 12px #0008;
+      }
+      #hint {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        position: absolute;
+        left: 3.25vw;
+        bottom: 5.2vh;
+        font-size: 11px;
+        letter-spacing: 0.03em;
+        transition: opacity 0.35s;
+      }
+      #hint:before,
+      #toast:before {
+        content: '';
+        position: absolute;
+        inset: -48px -75px -52px -84px;
+        z-index: -1;
+        background: radial-gradient(ellipse, #090b0eed 0%, #090b0e80 43%, transparent 75%);
+        filter: blur(13px);
+      }
+      #hint strong {
+        font:
+          500 15px/1.2 Arial,
+          sans-serif;
+        letter-spacing: 0.012em;
+        color: white;
+      }
+      #hint strong:before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: #ffb160;
+        border-radius: 50%;
+        margin: 0 10px 2px 0;
+        box-shadow: 0 0 11px #fa973da6;
+      }
+      #hint span {
+        color: #f1ede5;
+        padding-left: 17px;
+        border-left: 1px solid #fff6;
+      }
+      #toast {
+        position: absolute;
+        left: 3.25vw;
+        bottom: 5.2vh;
+        letter-spacing: 0.07em;
+      }
+      #touch {
+        position: absolute;
+        bottom: 5vh;
+        left: 7vw;
+        border: 1px solid #fafaf54f;
+        border-radius: 50%;
+        width: 101px;
+        height: 101px;
+        background: #1a221817;
+      }
+      #touch i {
+        position: absolute;
+        left: 35px;
+        top: 35px;
+        border: 1px solid #fff8;
+        border-radius: 100%;
+        width: 29px;
+        height: 29px;
+        background: #fff3;
+      }
+      #restart {
+        pointer-events: auto;
+        position: absolute;
+        bottom: 6vh;
+        right: 7vw;
+        background: #0c141756;
+        border: 1px solid #ffffff65;
+        color: #fff;
+        border-radius: 50%;
+        height: 44px;
+        width: 44px;
+        font-size: 22px;
+      }
+      /* Always on, just above the gallery footer the build adds at the bottom left. */
+      #keys {
+        position: absolute;
+        left: 12px;
+        bottom: 34px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #f1ede5;
+        white-space: nowrap;
+      }
+      #keys b {
+        font-weight: 500;
+        color: #ffb160;
+      }
+      #keys a {
+        pointer-events: auto;
+        color: #ffb160;
+        text-decoration: none;
+        border-bottom: 1px solid #ffb16066;
+      }
+      #keys a:hover {
+        border-bottom-color: #ffb160;
+      }
+      #hint,
+      #toast {
+        bottom: calc(5.2vh + 44px);
+      }
+      @media (pointer: coarse) {
+        #keys .desk {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        #hint {
+          left: 6vw;
+          display: grid;
+          gap: 6px;
+        }
+        #hint span {
+          padding: 0;
+          border: 0;
+          font-size: 10px;
+        }
+        #toast {
+          top: 4vh;
+          bottom: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      tabindex="0"
+      aria-label="Chamber 07. Click to enter, walk with WASD and look around with the mouse. R replays the transformation."
+    ></canvas>
+    <div id="load" role="status" aria-label="Loading">
+      <h1 class="word" aria-label="dissolving">
+        <i class="pool" aria-hidden="true"></i>
+        <span class="ring" aria-hidden="true"
+          ><span style="--i: 0; --x: 70%; --y: 0.72em; --t: 4.4s; --d: -1.2s">d</span><span class="dry" style="--i: 1">i</span><span style="--i: 2; --x: 46%; --y: 0.72em; --t: 5.6s; --d: -3.4s">s</span><span style="--i: 3; --x: 54%; --y: 0.72em; --t: 4.9s; --d: -0.4s">s</span><span style="--i: 4; --x: 50%; --y: 0.74em; --t: 6.2s; --d: -4.6s">o</span><span style="--i: 5; --x: 44%; --y: 0.72em; --t: 5.1s; --d: -2.2s">l</span><span style="--i: 6; --x: 52%; --y: 0.72em; --t: 4.6s; --d: -3.9s">v</span><span class="dry" style="--i: 7">i</span><span style="--i: 8; --x: 24%; --y: 0.72em; --t: 5.8s; --d: -1.7s">n</span><span style="--i: 9; --x: 42%; --y: 0.95em; --t: 5.3s; --d: -0.9s">g</span></span
+        >
+        <span class="skin" aria-hidden="true"
+          ><span style="--i: 0">d</span><span style="--i: 1">i</span><span style="--i: 2">s</span><span style="--i: 3">s</span><span style="--i: 4">o</span><span style="--i: 5">l</span><span style="--i: 6">v</span><span style="--i: 7">i</span><span style="--i: 8">n</span><span style="--i: 9">g</span></span
+        >
+        <span class="ink" aria-hidden="true"
+          ><span style="--i: 0; --x: 70%; --y: 0.72em; --t: 4.4s; --d: -1.2s">d</span><span class="dry" style="--i: 1">i</span><span style="--i: 2; --x: 46%; --y: 0.72em; --t: 5.6s; --d: -3.4s">s</span><span style="--i: 3; --x: 54%; --y: 0.72em; --t: 4.9s; --d: -0.4s">s</span><span style="--i: 4; --x: 50%; --y: 0.74em; --t: 6.2s; --d: -4.6s">o</span><span style="--i: 5; --x: 44%; --y: 0.72em; --t: 5.1s; --d: -2.2s">l</span><span style="--i: 6; --x: 52%; --y: 0.72em; --t: 4.6s; --d: -3.9s">v</span><span class="dry" style="--i: 7">i</span><span style="--i: 8; --x: 24%; --y: 0.72em; --t: 5.8s; --d: -1.7s">n</span><span style="--i: 9; --x: 42%; --y: 0.95em; --t: 5.3s; --d: -0.9s">g</span></span
+        >
+      </h1>
+      <p class="not"></p>
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <filter id="goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" />
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" />
+        </filter>
+      </svg>
+    </div>
+    <div id="hud" hidden>
+      <div id="hint">
+        <strong>Click to enter</strong
+        ><span>Mouse look &nbsp;·&nbsp; T tour &nbsp;·&nbsp; H all controls</span
+        >
+      </div>
+      <div id="keys">
+        <span class="desk"
+          ><b>WASD</b> walk &nbsp;·&nbsp; <b>R</b> replay &nbsp;·&nbsp; <b>Space</b> pause &nbsp;·&nbsp; </span
+        ><a href="./notes.html">notes</a>
+      </div>
+      <div id="toast" hidden></div>
+      <div id="touch" hidden><i></i></div>
+      <button aria-label="Replay" id="restart" hidden>↻</button>
+    </div>
+    <script type="module" src="./src/heliostat/main.js"></script>
+  </body>
+</html>
