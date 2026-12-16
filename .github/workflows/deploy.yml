@@ -30,19 +30,25 @@ jobs:
           sparse-checkout: 30-dissolve
           sparse-checkout-cone-mode: true
 
+      - name: Stage upstream files outside the workspace
+        run: |
+          mkdir -p "$RUNNER_TEMP/30-dissolve-source"
+          cp -a upstream/30-dissolve/. "$RUNNER_TEMP/30-dissolve-source/"
+
       - name: Sync original project into this repository
         run: |
           rsync -a --delete \
             --exclude='.git' \
             --exclude='.github' \
+            --exclude='upstream' \
             --exclude='dist' \
             --exclude='README.md' \
             --exclude='LICENSE.md' \
-            upstream/30-dissolve/ ./
-          cp upstream/30-dissolve/README.md SOURCE_README.md
+            "$RUNNER_TEMP/30-dissolve-source/" ./
+          cp "$RUNNER_TEMP/30-dissolve-source/README.md" SOURCE_README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A -- . ':!upstream'
           if ! git diff --cached --quiet; then
             git commit -m "Sync complete 30-dissolve source"
             git push
